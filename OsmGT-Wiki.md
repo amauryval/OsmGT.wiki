@@ -1,6 +1,3 @@
-# Welcome on the OsmGt !
-
-
 - [What is it ?](#what-is-it-)
 - [How to install it ?](#how-to-install-it-)
 - [How to use it ?](#how-to-use-it-)
