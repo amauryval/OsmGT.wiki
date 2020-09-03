@@ -4,7 +4,7 @@
   * [How to load data ?](#how-to-load-data-)
     + [Roads and graph](#roads-and-graph)
     + [Point of interests](#point-of-interests)
-    + [How to play with my loaded data](#how-to-play-with-my-loaded-data-)
+    + [Let's go to play](#lets-go-to-play)
   * [How can OsmGt help you ?](#how-can-osmgt-help-you-)
     + [Shortest paths](#shortest-paths)
     + [Isochrones](#isochrones)
@@ -132,7 +132,7 @@ pois_gdf = OsmGt.pois_from_bbox(
 Now we can use the GeoDataframe output as argument on the OsmGt.roads_from_bbox() method to add all the POIs found on the roads network !
 
 
-## How to play with my loaded data ?
+## Let's go to play
 
 Now you have load some data. So we can play with the graph-tool library, compute some network analysis. 
 
