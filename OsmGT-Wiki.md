@@ -1,17 +1,17 @@
 - [What is it ?](#what-is-it-)
 - [How to install it ?](#how-to-install-it-)
-- [How to use it ?](#-how-to-use-it-)
-  * [How to load data ?](#-how-to-load-data-)
-    + [Roads and graph](#-roads-and-graph)
-    + [Point of interests](#-point-of-interests)
-    + [How to play with my loaded data](#-how-to-play-with-my-loaded-data)
-  * [How can OsmGt help you ?](#-how-can-osmgt-help-you)
-    + [Shortest paths](#-shortest-paths)
-    + [Isochrones](#-isochrones)
+- [How to use it ?](#how-to-use-it-)
+  * [How to load data ?](#how-to-load-data-)
+    + [Roads and graph](#roads-and-graph)
+    + [Point of interests](#point-of-interests)
+    + [How to play with my loaded data](#how-to-play-with-my-loaded-data)
+  * [How can OsmGt help you ?](#how-can-osmgt-help-you)
+    + [Shortest paths](#shortest-paths)
+    + [Isochrones](#isochrones)
 
 ***
 
-#What is it ?
+# What is it ?
 
 OsmGt is a geospatial python library to help you to play with [OpenStreetMap (OSM)](https://www.openstreetmap.org/) roads data and to do network analysis with [Graph-tool](https://graph-tool.skewed.de/). 
 
