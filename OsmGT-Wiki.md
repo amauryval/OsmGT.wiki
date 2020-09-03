@@ -1,3 +1,6 @@
+# Welcome on the OsmGt !
+
+
 - [What is it ?](#what-is-it-)
 - [How to install it ?](#how-to-install-it-)
 - [How to use it ?](#how-to-use-it-)
@@ -47,11 +50,11 @@ Before to present code lines, we have to present you some prerequisites informat
 
 
 You can load/compute data from: 
-1.  a **location name** (ex: Lyon)
+1.  a **location name** (ex: Lyon) ; a [https://nominatim.openstreetmap.org/ui/search.html](Nominatim) api call is done to catch the boundaries of the input location name area
 2.  a **bounding box** (min_x=-74.018433, min_y=40.718087, max_x=-73.982749, max_y=40.733356)
 
 
-You can load a specific network based on the transport mode: 
+You can load a specific network based on the transport mode (from [Overpass Turbo](https://overpass-turbo.eu/) query): 
 1.  **vehicle** mode: will create a directed graph, because direction are important
 2.  **pedestrian** mode (freeway are not load here for example): will create an undirected graph
 3.  _more will comming soon..._
