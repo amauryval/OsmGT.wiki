@@ -4,8 +4,8 @@
   * [How to load data ?](#how-to-load-data-)
     + [Roads and graph](#roads-and-graph)
     + [Point of interests](#point-of-interests)
-    + [How to play with my loaded data](#how-to-play-with-my-loaded-data)
-  * [How can OsmGt help you ?](#how-can-osmgt-help-you)
+    + [How to play with my loaded data](#how-to-play-with-my-loaded-data-)
+  * [How can OsmGt help you ?](#how-can-osmgt-help-you-)
     + [Shortest paths](#shortest-paths)
     + [Isochrones](#isochrones)
 
