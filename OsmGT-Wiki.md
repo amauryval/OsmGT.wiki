@@ -45,13 +45,13 @@ Before to present code lines, we have to present you some prerequisites informat
 
 
 You can load/compute data from: 
-1.  a location name (ex: Lyon)
-2.  a bounding box (min_x=-74.018433, min_y=40.718087, max_x=-73.982749, max_y=40.733356)
+1.  a **location name** (ex: Lyon)
+2.  a **bounding box** (min_x=-74.018433, min_y=40.718087, max_x=-73.982749, max_y=40.733356)
 
 
 You can load a specific network based on the transport mode: 
-1.  vehicle mode: will create a directed graph, because direction are important
-2.  pedestrian mode (freeway are not load here for example): will create an undirected graph
+1.  **vehicle** mode: will create a directed graph, because direction are important
+2.  **pedestrian** mode (freeway are not load here for example): will create an undirected graph
 3.  _more will comming soon..._
 
 
@@ -79,7 +79,7 @@ roads_gdf = roads_osmgt_initialized.get_gdf()
 roads_graph = roads_osmgt_initialized.get_graph()
 ```
 
-As you can add addtionals nodes on your next network: 
+As you can see **add additionals nodes on your next network**: 
 1.  with a nodes Geodataframe (attributes are preserved)
 
 * Get roads network from a bounding box: 
@@ -102,7 +102,7 @@ roads_gdf = roads_osmgt_initialized.get_gdf()
 roads_graph = roads_osmgt_initialized.get_graph()
 ```
 
-Of course you are free to use all the graph-tool library !
+Of course you are free to use the graph-tool library !
 
 
 ### Point of interests
