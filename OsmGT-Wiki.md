@@ -177,7 +177,7 @@ an_edge = roads_graph.edge_names[a_graph_tool_edge]
 a_vertex = roads_graphaph.vertex_names[a_graph_tool_vertex]
 ``` 
 
-So if you are doing a shortest path computing with graph-tool based on the graph, you can link the shortest path output with your GeoDataframe with these methods. You can see an example [HERE](https://amauryval.github.io/osmgt/) at "By using the hard way" ; hard way because OsmGt can help you to do some network analysis...
+So if you are doing a shortest path computing, you can link the shortest path graph-tool output with your GeoDataframe with these methods. You can see an example [HERE](https://amauryval.github.io/osmgt/) at "By using the hard way" ; hard way because OsmGt can help you to do some network analysis...
 
 
 ## How can OsmGt help you ?
