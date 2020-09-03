@@ -1,4 +1,4 @@
-- [What is it ?](#%201%20What%201%20is%201%20it%201%20?)
+- [What is it ?](#what-is-it-)
   * [Sub-heading](#sub-heading)
     + [Sub-sub-heading](#sub-sub-heading)
 - [Heading](#heading-1)
