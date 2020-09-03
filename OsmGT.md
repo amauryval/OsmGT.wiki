@@ -1,5 +1,3 @@
-Welcome to the OsmGT wiki!
-
 # What is it ?
 
 OsmGt is a geospatial python library to help you to play with [OpenStreetMap (OSM)](https://www.openstreetmap.org/) roads data and to do network analysis with [Graph-tool](https://graph-tool.skewed.de/). 
