@@ -42,9 +42,9 @@ You can load a specific network based on the transport mode:
 3.  _more will comming soon..._
 
 
-## Load data
+## How to load data ?
 
-### Roads
+### Roads and graph
 
 2 methods are available. 
 
@@ -80,16 +80,19 @@ roads_osmgt_initialized = OsmGt.roads_from_bbox(
     additional_nodes=my_additional_nodes_gdf  # eat a GeoDataframe [optional]
 )
 
-# You can get the GeoDataframe
+# You can get a roads GeoDataframe
 roads_gdf = roads_osmgt_initialized.get_gdf()
 # the topology processing generate a column named "topo_uuid" used as unique id for each features, because the network has been fixing (intersection, connection...)
 # OSM attributes are present, especially the OSM ID named "id" (not unique after processing)
 
-# You can get the graph-tool graph based on the roads gdf built
+# You can get the graph-tool graph based on the roads GeoDataframe built above
 roads_graph = roads_osmgt_initialized.get_graph()
 ```
 
-### Pois
+Of course you are free to use all the graph-tool library !
+
+
+### Point of interests (POIs)
 
 2 methods are available. 
 
@@ -101,9 +104,6 @@ from osmgt import OsmGt
 pois_gdf = OsmGt.pois_from_location(
     location_name="Lyon"
 )
-
-# Now we can use the GeoDataframe output as argument on the OsmGt.roads_from_bbox() method
-# to add all the POIs found on the roads network !
 ```
 
 * Get POIs from a bounding box: 
@@ -114,12 +114,12 @@ from osmgt import OsmGt
 pois_gdf = OsmGt.pois_from_bbox(
     bbox_values=(min_x=-74.018433, min_y=40.718087, max_x=-73.982749, max_y=40.733356),
 )
-
-
-
 ```
 
-## Play with theoutput data
+Now we can use the GeoDataframe output as argument on the OsmGt.roads_from_bbox() method to add all the POIs found on the roads network !
+
+
+## How to play with my loaded data ?
 
 Now you have load some data. So we can play with the graph-tool library, compute some network analysis. 
 
@@ -127,20 +127,22 @@ We are starting with this:
 ```
 from osmgt import OsmGt
 
+bbox_area = (74.018433, 40.718087, -73.982749, 40.733356)
+
 pois_gdf = OsmGt.pois_from_bbox(
-    bbox_values=(min_x=-74.018433, min_y=40.718087, max_x=-73.982749, max_y=40.733356),
+    bbox_values=bbox_area
 )
 
 roads_osmgt_initialized = OsmGt.roads_from_bbox(
-    bbox_values=(min_x=-74.018433, min_y=40.718087, max_x=-73.982749, max_y=40.733356),
+    bbox_values=bbox_area,
     mode="vehicle",
     additional_nodes=pois_gdf
 )
 
-# You can get the GeoDataframe
+# You have a roads GeoDataframe
 roads_gdf = roads_osmgt_initialized.get_gdf()
 
-# You can get the graph-tool graph based on the roads gdf built
+# You have a graph-tool graph based on the roads GeoDataframe built above
 roads_graph = roads_osmgt_initialized.get_graph()
 ```
 
@@ -162,5 +164,65 @@ an_edge = roads_graph.edge_names[a_graph_tool_edge]
 a_vertex = roads_graphaph.vertex_names[a_graph_tool_vertex]
 ``` 
 
-So if you are doing a shortest path computing with graph-tool based on the graph, you can link the shortest path output with your GeoDataframe with these methods. You can see an example [HERE](https://amauryval.github.io/osmgt/).
+So if you are doing a shortest path computing with graph-tool based on the graph, you can link the shortest path output with your GeoDataframe with these methods. You can see an example [HERE](https://amauryval.github.io/osmgt/) at "By using the hard way" ; hard way because OsmGt can help you to do some network analysis...
+
+
+## How can OsmGt help you ?
+
+OsmGt have other method to help you to compute:  
+* shortest paths
+* isochrones
+
+### Shortest paths
+
+2 methods are available:
+
+* Find some shortest paths from a location name
+```
+from osmgt import OsmGt
+
+shortest_paths_gdf = OsmGt.shortest_path_from_location(
+    location_name="Lyon",
+    source_target_points=source_targets_pairs,  # a list of tuples containing a source and target shapely Point,
+    mode="pedestrian",  # or "vehicle"
+)
+
+```
+
+
+* Find some shortest paths from a bounding box
+```
+from osmgt import OsmGt
+
+shortest_paths_gdf = OsmGt.shortest_path_from_bbox(
+    bbox_values=(74.018433, 40.718087, -73.982749, 40.733356),
+    source_target_points=source_targets_pairs,  # a list of tuples containing a source and target shapely Point,
+    mode="pedestrian",  # or "vehicle"
+)
+
+```
+
+### Isochrones
+
+2 methods are available:
+
+* create isochrone based on times
+```
+from osmgt import OsmGt
+
+OsmGt.isochrone_from_coordinates()
+
+```
+
+
+* create isochrone based on distances
+```
+from osmgt import OsmGt
+
+isochrone_distance_from_coordinates()
+
+```
+
+
+
 
