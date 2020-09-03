@@ -32,6 +32,8 @@ Also, OsmGt can be a tool to do some common network analysis:
 
 Of course you can use the geodataframe and the graph without this functions according to your specific requirements.
 
+***
+
 # How to install it ?
 
 ```bash
@@ -54,6 +56,7 @@ You can load a specific network based on the transport mode:
 2.  **pedestrian** mode (freeway are not load here for example): will create an undirected graph
 3.  _more will comming soon..._
 
+***
 
 ## How to load data ?
 
