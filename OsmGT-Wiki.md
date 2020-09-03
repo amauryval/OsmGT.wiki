@@ -27,29 +27,33 @@ conda install -c amauryval osmgt
 
 # How to use it ?
 
-## Load Data
 
 Before to present code lines, we have to present you some prerequisites informations about functions arguments.
 
 
-You can load data from _[both roads and POIs]_ : 
+You can load/compute data from: 
 1.  a location name (ex: Lyon)
 2.  a bounding box (min_x=-74.018433, min_y=40.718087, max_x=-73.982749, max_y=40.733356)
 
 
-You can load a specific network based on the transport mode _[only roads]_ : 
+You can load a specific network based on the transport mode: 
 1.  vehicle mode
 2.  pedestrian mode (freeway are not load here for example)
 3.  _more will comming soon..._
 
 
-You can add addtionals nodes on your next network _[only roads]_ : 
-1.  with a nodes Geodataframe (attributes are preserved)
+
+## Load Data
+
+### Roads
 
 
-### Roads data
+
 
 2 methods are available. 
+
+
+
 
 * Get roads network from a location name : 
 
@@ -66,12 +70,11 @@ roads_osmgt_initialized = OsmGt.roads_from_location(
 roads_gdf = roads_osmgt_initialized.get_gdf()
 
 # You can get the graph-tool graph based on the roads gdf built
-roads_gdf = roads_osmgt_initialized.get_graph()
+roads_graph = roads_osmgt_initialized.get_graph()
 ```
 
-Now you can play with the graph-tool library, compute some network analysis. 
-
-Be careful: if you do some geometry changes on the output roads Geodataframe, the roads graph generated won't match anymore
+As you can add addtionals nodes on your next network: 
+1.  with a nodes Geodataframe (attributes are preserved)
 
 * Get roads network from a bounding box: 
 
@@ -86,12 +89,36 @@ roads_osmgt_initialized = OsmGt.roads_from_bbox(
 
 # You can get the GeoDataframe
 roads_gdf = roads_osmgt_initialized.get_gdf()
+# the topology processing generate a column named "topo_uuid" used as unique id for each features, because the network has been fixing (intersection, connection...)
+# OSM attributes are present, especially the OSM ID named "id" (not unique after processing)
 
 # You can get the graph-tool graph based on the roads gdf built
-roads_gdf = roads_osmgt_initialized.get_graph()
+roads_graph = roads_osmgt_initialized.get_graph()
 ```
 
-### Pois data
+
+Now you can play with the graph-tool library, compute some network analysis. 
+
+Be careful: if you do some geometry changes on the output roads Geodataframe, the roads graph generated won't match anymore, because the link between them is based on **the node wkt geometry value** :
+* Graph is build with the start and end geom wkt nodes of each road lines
+* wiegthed with the line length
+
+That's why the graph-tool graph have some specified methods to link the roads GeoDataframe: 
+```
+roads_graph = roads_osmgt_initialized.get_graph()
+
+# find a specific vertex based on the name (means geom wkt) on the graph
+a_vertex = graph.find_vertex_from_name("POINT (1 0)")  # vertex (or node)
+
+# find a specific vertex based on the name (means topo_uuid value) on the graph
+an_edge = graph.edge_names["10_1"]
+``` 
+
+So if you are doing a shortest path computing with graph-tool based on the graph, you can link the shortest path output with your GeoDataframe with these methods
+
+
+
+### Pois
 
 2 methods are available. 
 
