@@ -124,7 +124,7 @@ Now we can use the GeoDataframe output as argument on the OsmGt.roads_from_bbox(
 Now you have load some data. So we can play with the graph-tool library, compute some network analysis. 
 
 We are starting with this:
-```
+```python
 from osmgt import OsmGt
 
 bbox_area = (74.018433, 40.718087, -73.982749, 40.733356)
@@ -152,7 +152,7 @@ Be careful: if you do some geometry changes on the output roads Geodataframe, th
 * graph edge wiegth based on the line length
 
 That's why the graph-tool graph have some specified methods to link the roads GeoDataframe: 
-```
+```python
 roads_graph = roads_osmgt_initialized.get_graph()
 
 # find a specific vertex based on the name (means geom wkt)
@@ -178,7 +178,7 @@ OsmGt have other method to help you to compute:
 2 methods are available:
 
 * Find some shortest paths from a location name
-```
+```python
 from osmgt import OsmGt
 
 shortest_paths_gdf = OsmGt.shortest_path_from_location(
@@ -186,12 +186,10 @@ shortest_paths_gdf = OsmGt.shortest_path_from_location(
     source_target_points=source_targets_pairs,  # a list of tuples containing a source and target shapely Point,
     mode="pedestrian",  # or "vehicle"
 )
-
 ```
-
 
 * Find some shortest paths from a bounding box
-```
+```python
 from osmgt import OsmGt
 
 shortest_paths_gdf = OsmGt.shortest_path_from_bbox(
@@ -199,7 +197,6 @@ shortest_paths_gdf = OsmGt.shortest_path_from_bbox(
     source_target_points=source_targets_pairs,  # a list of tuples containing a source and target shapely Point,
     mode="pedestrian",  # or "vehicle"
 )
-
 ```
 
 ### Isochrones
@@ -207,20 +204,29 @@ shortest_paths_gdf = OsmGt.shortest_path_from_bbox(
 2 methods are available:
 
 * create isochrone based on times
-```
+```python
 from osmgt import OsmGt
 
-OsmGt.isochrone_from_coordinates()
+isochrones_polygons_gdf, isochrones_lines_gdf = OsmGt.isochrone_from_coordinates(
+    source_node=source_point,  # a shapely Point
+    isochrones_times=[2, 5, 10],  # in minutes, so we'll create 3 isochrones based on time
+    trip_speed=3,  # km/h
+    mode="pedestrian",  # or "vehicle"
+)
 
 ```
 
 
 * create isochrone based on distances
-```
+```python
 from osmgt import OsmGt
 
-isochrone_distance_from_coordinates()
-
+isochrones_polygons_gdf, isochrones_lines_gdf = isochrone_distance_from_coordinates(
+    source_node=source_point,  # a shapely Point
+    distances=[100, 1000],  # in meters, so we'll create 2 isochrones based on distance
+    trip_speed=3,  # km/h
+    mode="pedestrian",  # or "vehicle"
+)
 ```
 
 
