@@ -22,5 +22,24 @@ Of course you can use the geodataframe and the graph without this functions acco
 conda install -c amauryval osmgt
 ```
 
-
 # How to use it ?
+
+## Load Data
+
+Before to present code lines, we have to present you some prerequisites informations about functions arguments.
+
+You can load data from _[both roads and POIs]_ : 
+1.  a location name (ex: Lyon)
+2.  a bounding box (min_x=-74.018433, min_y=40.718087, max_x=-73.982749, max_y=40.733356)
+
+You can load a specific network based on the transport mode _[only roads]_ : 
+1.  vehicle mode
+2.  pedestrian mode (freeway are not load here for example)
+3.  _more will comming soon..._
+
+You can add addtionals nodes on your next network _[only roads]_ : 
+1.  with a nodes Geodataframe (attributes are preserved)
+
+### Roads data
+
+
