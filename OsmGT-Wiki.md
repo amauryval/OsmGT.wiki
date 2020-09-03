@@ -23,12 +23,12 @@ This library offers some main features :
 
 
 Additional features about OpenStreetMap data are available
-* get OSM point of interests
+* get OSM points of interest
 
 
 Also, OsmGt can be a tool to do some common network analysis:
 * (a lot of ) shortest paths
-* isochrone based on time and distance
+* isochrones based on time and distance
 
 Of course you can use the geodataframe and the graph without this functions according to your specific requirements.
 
