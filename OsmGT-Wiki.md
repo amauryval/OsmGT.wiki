@@ -32,6 +32,8 @@ Also, OsmGt can be a tool to do some common network analysis:
 
 Of course you can use the geodataframe and the graph without this functions according to your specific requirements.
 
+Don"t forge to check these examples on [this Jupyter Notebook](https://amauryval.github.io/osmgt/)
+
 ***
 
 # How to install it ?
@@ -47,7 +49,7 @@ Before to present code lines, we have to present you some prerequisites informat
 
 
 You can load/compute data from: 
-1.  a **location name** (ex: Lyon) ; a [https://nominatim.openstreetmap.org/ui/search.html](Nominatim) api call is done to catch the boundaries of the input location name area
+1.  a **location name** (ex: Lyon) ; a [Nominatim](https://nominatim.openstreetmap.org/ui/search.html) api call is done to catch the boundaries of the input location name area
 2.  a **bounding box** (min_x=-74.018433, min_y=40.718087, max_x=-73.982749, max_y=40.733356)
 
 
