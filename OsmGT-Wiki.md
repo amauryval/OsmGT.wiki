@@ -37,27 +37,16 @@ You can load/compute data from:
 
 
 You can load a specific network based on the transport mode: 
-1.  vehicle mode
-2.  pedestrian mode (freeway are not load here for example)
+1.  vehicle mode: will create a directed graph, because direction are important
+2.  pedestrian mode (freeway are not load here for example): will create an undirected graph
 3.  _more will comming soon..._
 
 
-
-## Load POIs data
-
-
-
-
+## Load data
 
 ### Roads
 
-
-
-
 2 methods are available. 
-
-
-
 
 * Get roads network from a location name : 
 
@@ -100,31 +89,6 @@ roads_gdf = roads_osmgt_initialized.get_gdf()
 roads_graph = roads_osmgt_initialized.get_graph()
 ```
 
-
-Now you can play with the graph-tool library, compute some network analysis. 
-
-Be careful: if you do some geometry changes on the output roads Geodataframe, the roads graph generated won't match anymore, because the link between them is based on **the node wkt geometry value** :
-* graph is build with the start and end geom wkt nodes of each road lines
-* graph edge are based on the "topo_uuid" linestring value
-* graph edge wiegth based on the line length
-
-That's why the graph-tool graph have some specified methods to link the roads GeoDataframe: 
-```
-roads_graph = roads_osmgt_initialized.get_graph()
-
-# find a specific vertex based on the name (means geom wkt)
-a_vertex = roads_graph.find_vertex_from_name("POINT (1 0)")  # vertex (or node)
-an_edge = roads_graph.find_edge_from_name("10_0")  # edge (meaning linestring on the GeoDataframe)
-
-# find a specific edge/vertex based on a graph-tool edge/vertex
-an_edge = roads_graph.edge_names[a_graph_tool_edge]
-a_vertex = roads_graphaph.vertex_names[a_graph_tool_vertex]
-``` 
-
-So if you are doing a shortest path computing with graph-tool based on the graph, you can link the shortest path output with your GeoDataframe with these methods
-
-
-
 ### Pois
 
 2 methods are available. 
@@ -150,4 +114,53 @@ from osmgt import OsmGt
 pois_gdf = OsmGt.pois_from_bbox(
     bbox_values=(min_x=-74.018433, min_y=40.718087, max_x=-73.982749, max_y=40.733356),
 )
+
+
+
 ```
+
+## Play with theoutput data
+
+Now you have load some data. So we can play with the graph-tool library, compute some network analysis. 
+
+We are starting with this:
+```
+from osmgt import OsmGt
+
+pois_gdf = OsmGt.pois_from_bbox(
+    bbox_values=(min_x=-74.018433, min_y=40.718087, max_x=-73.982749, max_y=40.733356),
+)
+
+roads_osmgt_initialized = OsmGt.roads_from_bbox(
+    bbox_values=(min_x=-74.018433, min_y=40.718087, max_x=-73.982749, max_y=40.733356),
+    mode="vehicle",
+    additional_nodes=pois_gdf
+)
+
+# You can get the GeoDataframe
+roads_gdf = roads_osmgt_initialized.get_gdf()
+
+# You can get the graph-tool graph based on the roads gdf built
+roads_graph = roads_osmgt_initialized.get_graph()
+```
+
+Be careful: if you do some geometry changes on the output roads Geodataframe, the roads graph generated won't match anymore, because the link between them is based on **the node wkt geometry value** :
+* graph is build with the start and end geom wkt nodes of each road lines
+* graph edge are based on the "topo_uuid" linestring value
+* graph edge wiegth based on the line length
+
+That's why the graph-tool graph have some specified methods to link the roads GeoDataframe: 
+```
+roads_graph = roads_osmgt_initialized.get_graph()
+
+# find a specific vertex based on the name (means geom wkt)
+a_vertex = roads_graph.find_vertex_from_name("POINT (1 0)")  # vertex (or node)
+an_edge = roads_graph.find_edge_from_name("10_0")  # edge (meaning linestring on the GeoDataframe)
+
+# find a specific edge/vertex based on a graph-tool edge/vertex
+an_edge = roads_graph.edge_names[a_graph_tool_edge]
+a_vertex = roads_graphaph.vertex_names[a_graph_tool_vertex]
+``` 
+
+So if you are doing a shortest path computing with graph-tool based on the graph, you can link the shortest path output with your GeoDataframe with these methods. You can see an example [HERE](https://amauryval.github.io/osmgt/).
+
