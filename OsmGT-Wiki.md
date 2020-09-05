@@ -5,7 +5,7 @@
     + [Roads and graph](#roads-and-graph)
     + [Point of interests](#point-of-interests)
     + [Let's go to play](#lets-go-to-play)
-  * [How can OsmGt help you ?](#how-can-osmgt-help-you-)
+  * [Network analysis tools](#network-analysis-tools)
     + [Shortest paths](#shortest-paths)
     + [Isochrones](#isochrones)
 - [An example of application](#an-example-of-application)
@@ -182,12 +182,12 @@ an_edge = roads_graph.edge_names[a_graph_tool_edge]
 a_vertex = roads_graphaph.vertex_names[a_graph_tool_vertex]
 ``` 
 
-So if you are doing a shortest path computing, you can link the shortest path graph-tool output with your GeoDataframe with these methods. You can see an example [HERE](https://amauryval.github.io/osmgt/) at "By using the hard way" ; hard way because OsmGt can help you to do some network analysis...
+So if you are doing a shortest path computing, you can link the shortest path graph-tool output with your GeoDataframe with these methods. You can see an example [HERE](https://amauryval.github.io/osmgt/) at "[TODO]" ; hard way because OsmGt can help you to do some network analysis...
 
 
-## How can OsmGt help you ?
+## Network analysis tools
 
-OsmGt have other method to help you to compute:  
+OsmGt have other method to help you to do some network analysis:  
 * shortest paths
 * isochrones
 
