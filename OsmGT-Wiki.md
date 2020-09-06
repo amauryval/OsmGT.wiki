@@ -118,9 +118,9 @@ Of course you are free to use the graph-tool library !
 #### Attributes added
 
 Roads Geodataframe returns all the existing OSM attributes. Also OsmGt creates some news fields : 
-* topo_uuid: unique id created during the topology fixing ;
-* topology: value indicates the topology fix applied (split, added or unchanged) ;
-* osm_url: OSM url to the original object (based on the OSM id: 'id' column).
+* **topo_uuid**: unique id created during the topology fixing ;
+* **topology**: value indicates the topology fix applied (split, added or unchanged) ;
+* **osm_url**: OSM url to the original object (based on the OSM id: 'id' column).
 
 
 ### Point of interests
@@ -155,8 +155,8 @@ Now we can use the GeoDataframe output as argument on the OsmGt.roads_from_bbox(
 #### Attributes added
 
 POIs Geodataframe returns all the existing OSM attributes. Also OsmGt creates some news fields : 
-* topo_uuid: unique id created during the topology fixing ;
-* osm_url: OSM url to the original object (based on the OSM id: 'id' column).
+* **topo_uuid**: unique id created during the topology fixing ;
+* **osm_url**: OSM url to the original object (based on the OSM id: 'id' column).
 
 ### Bonus
 
@@ -213,14 +213,16 @@ an_edge = roads_graph.edge_names[a_graph_tool_edge]
 a_vertex = roads_graphaph.vertex_names[a_graph_tool_vertex]
 ``` 
 
-So if you are doing a shortest path computing, you can link the shortest path graph-tool output with your GeoDataframe with these methods. You can see an example [HERE](https://amauryval.github.io/osmgt/) at "[TODO]" ; hard way because OsmGt can help you to do some network analysis...
+So if you are doing a shortest path computing, you can match the shortest path graph-tool output with your GeoDataframe with these methods. You can find an example [here](https://amauryval.github.io/osmgt/) at [this topic](https://amauryval.github.io/osmgt/#With-graph-tools-function) ; but OsmGt can help you to do some network analysis!
 
 
 ## Network analysis tools
 
+You can find some examples from [here](http://localhost:8888/notebooks/example.ipynb#With-OsmGt-function)
+
 OsmGt have other method to help you to do some network analysis:  
-* shortest paths ;
-* isochrones.
+* **shortest paths** ;
+* **isochrones**.
 
 ### Shortest paths
 
@@ -253,10 +255,10 @@ Each function returns 1 GeoDataframe containing all the shortest paths computed
 #### Output attributes
 
 You can find these attributes : 
-* source_node: the geom wkt of the source node ;
-* target_node: the geom wkt of the target node ;.
-* osm_ids: the list of the OSM id used by the shortest path computed ;
-* osm_urls: the list of the OSM url of each path feature (based on the OSM id).
+* **source_node**: the geom wkt of the source node ;
+* **target_node**: the geom wkt of the target node ;.
+* **osm_ids**: the list of the OSM id used by the shortest path computed ;
+* **osm_urls**: the list of the OSM url of each path feature (based on the OSM id).
 
 ### Isochrones
 
@@ -293,16 +295,16 @@ Each function returns 2 GeoDataframe containing:
 #### Output attributes
 
 About isochrones polygons attributes:
-* iso_name: the name of the isochrone based on the time (in minutes) ;
-* iso_distance: the distance of the isochrone (in meters).
+* **iso_name**: the name of the isochrone based on the time (in minutes) ;
+* **iso_distance**: the distance of the isochrone (in meters).
 
 About isochrones lines attributes:
 * OSM attributes
-* topo_uuid: unique id created during the topology fixing ;
-* topology: value indicates the topology fix applied (split, added or unchanged) ;
-* osm_url: OSM url to the original object (based on the OSM id: 'id' column).
-* iso_name: the name of the isochrone based on the time (in minutes) ;
-* iso_distance: the distance of the isochrone (in meters).
+* **topo_uuid**: unique id created during the topology fixing ;
+* **topology**: value indicates the topology fix applied (split, added or unchanged) ;
+* **osm_url**: OSM url to the original object (based on the OSM id: 'id' column).
+* **iso_name**: the name of the isochrone based on the time (in minutes) ;
+* **iso_distance**: the distance of the isochrone (in meters).
 
 # An example of application
 
