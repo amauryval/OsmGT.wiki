@@ -4,12 +4,13 @@
   * [How to load data ?](#how-to-load-data-)
     + [Roads and graph](#roads-and-graph)
     + [Point of interests](#point-of-interests)
+    + [Bonus](#bonus)
     + [Let's go to play](#lets-go-to-play)
   * [Network analysis tools](#network-analysis-tools)
     + [Shortest paths](#shortest-paths)
     + [Isochrones](#isochrones)
 - [An example of application](#an-example-of-application)
-
+ 
 ***
 
 # What is it ?
@@ -119,9 +120,11 @@ Of course you are free to use the graph-tool library !
 ```python
 from osmgt import OsmGt
 
-pois_gdf = OsmGt.pois_from_location(
+pois_initialized = OsmGt.pois_from_location(
     location_name="Lyon"
 )
+pois_gdf = pois_initialized .get_gdf()
+
 ```
 
 * Get POIs from a bounding box: 
@@ -129,13 +132,23 @@ pois_gdf = OsmGt.pois_from_location(
 ```python
 from osmgt import OsmGt
 
-pois_gdf = OsmGt.pois_from_bbox(
+pois_initialized = OsmGt.pois_from_bbox(
     bbox_values=(min_x=-74.018433, min_y=40.718087, max_x=-73.982749, max_y=40.733356),
 )
+pois_gdf = pois_initialized .get_gdf()
 ```
 
 Now we can use the GeoDataframe output as argument on the OsmGt.roads_from_bbox() method to add all the POIs found on the roads network !
 
+### Bonus
+
+For roads and POIs, you can get the shapely geometry study area (Polygon) of your loaded data 👍 
+```python
+
+roads_study_area_geom = roads_osmgt_initialized.study_area
+
+pois_study_area_geom = pois_initialized.study_area
+```
 
 ## Let's go to play
 
@@ -164,7 +177,7 @@ roads_gdf = roads_osmgt_initialized.get_gdf()
 roads_graph = roads_osmgt_initialized.get_graph()
 ```
 
-Be careful: if you do some geometry changes on the output roads Geodataframe, the roads graph generated won't match anymore, because the link between them is based on **the node wkt geometry value** :
+Be careful: if you apply some geometry changes on the output roads Geodataframe, the roads graph generated won't match anymore, because the link between them is based on **the node wkt geometry value** :
 * graph is build with the start and end geom wkt nodes of each road lines
 * graph edge are based on the "topo_uuid" linestring value
 * graph edge wiegth based on the line length
