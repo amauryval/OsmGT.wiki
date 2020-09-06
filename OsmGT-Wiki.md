@@ -3,14 +3,16 @@
 - [How to use it ?](#how-to-use-it-)
   * [How to load data ?](#how-to-load-data-)
     + [Roads and graph](#roads-and-graph)
+        + [Attributes added](#attributes-added)
     + [Point of interests](#point-of-interests)
+        + [Attributes added](#attributes-added)
     + [Bonus](#bonus)
     + [Let's go to play](#lets-go-to-play)
   * [Network analysis tools](#network-analysis-tools)
     + [Shortest paths](#shortest-paths)
     + [Isochrones](#isochrones)
 - [An example of application](#an-example-of-application)
- 
+
 ***
 
 # What is it ?
@@ -110,6 +112,13 @@ roads_graph = roads_osmgt_initialized.get_graph()
 
 Of course you are free to use the graph-tool library !
 
+#### Attributes added
+
+Roads Geodataframe returns all the existing OSM attributes. Also OsmGt creates some news fields : 
+* topo_uuid: unique id created during the topology fixing ;
+* topology: value indicates the topology fix applied (split, added or unchanged) ;
+* osm_url: OSM url to the original object (based on the OSM id: 'id' column).
+
 
 ### Point of interests
 
@@ -139,6 +148,12 @@ pois_gdf = pois_initialized .get_gdf()
 ```
 
 Now we can use the GeoDataframe output as argument on the OsmGt.roads_from_bbox() method to add all the POIs found on the roads network !
+
+#### Attributes added
+
+POIs Geodataframe returns all the existing OSM attributes. Also OsmGt creates some news fields : 
+* topo_uuid: unique id created during the topology fixing ;
+* osm_url: OSM url to the original object (based on the OSM id: 'id' column).
 
 ### Bonus
 
