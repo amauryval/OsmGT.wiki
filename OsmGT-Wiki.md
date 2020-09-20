@@ -359,7 +359,7 @@ Mode : pedestrian :
 ![isochrone pedestrian from distance](https://github.com/amauryval/osmgt/blob/dev_performance/images/isochrone_pedestrian_from_distance.png)
 
 
-And if you to use an other mode (here vehicle) :
+And if you want to use an other mode (here vehicle) :
 
 ![isochrone vehicle from distance](https://github.com/amauryval/osmgt/blob/dev_performance/images/isochrone_vehicle_from_distance.png)
 
