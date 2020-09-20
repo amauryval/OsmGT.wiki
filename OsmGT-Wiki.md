@@ -10,7 +10,7 @@
     + [Bonus](#bonus)
         - [Data area](#data-area)
         - [Topology checker](#topology-checker)
-        - [Graph visualization](#graph-vizualisation)
+        - [Graph visualization](#graph-visualization)
     + [Let's go to play](#lets-go-to-play)
   * [Network analysis tools](#network-analysis-tools)
     + [Shortest paths](#shortest-paths)
