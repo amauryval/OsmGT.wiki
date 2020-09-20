@@ -10,6 +10,7 @@
     + [Bonus](#bonus)
         - [Data area](#data-area)
         - [Topology checker](#topology-checker)
+        - [Graph visualization](#graph-vizualisation)
     + [Let's go to play](#lets-go-to-play)
   * [Network analysis tools](#network-analysis-tools)
     + [Shortest paths](#shortest-paths)
@@ -195,6 +196,18 @@ roads_topology_gdfs = roads_osmgt_initialized.topology_checker()
 
 ![osmgt topology](https://github.com/amauryval/osmgt/blob/dev_performance/images/osmgt_output_topology.png)
 
+
+#### Graph visualization
+
+You can visualize the graph build and export it to a image
+
+```python
+
+roads_graph = roads_osmgt_initialized.get_graph()
+roads_graph.plot()
+```
+
+![osmgt graphe](https://github.com/amauryval/osmgt/blob/dev_performance/images/osmgt_output_graph.png)
 
 ## Let's go to play
 
