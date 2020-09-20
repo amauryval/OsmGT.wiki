@@ -276,6 +276,8 @@ isochrones_polygons_gdf, isochrones_lines_gdf = OsmGt.isochrone_from_coordinates
 )
 ```
 
+
+
 * create isochrone based on distances
 ```python
 from osmgt import OsmGt
@@ -291,6 +293,28 @@ isochrones_polygons_gdf, isochrones_lines_gdf = isochrone_distance_from_coordina
 Each function returns 2 GeoDataframe containing: 
 1.  isochrones polygons
 2.  roads network concerned and tagged by each isochrone
+
+
+#### Results:
+
+* Isochrones based on times
+
+Mode : pedestrian :
+
+![isochrone pedestrian from time](https://github.com/amauryval/osmgt/blob/dev_performance/images/isochrone_pedestrian_from_time.png)
+
+
+* Isochrones based on distances
+
+Mode : pedestrian :
+
+![isochrone pedestrian from distance](https://github.com/amauryval/osmgt/blob/dev_performance/images/isochrone_pedestrian_from_distance.png)
+
+
+And if you to use an other mode (here vehicle) :
+
+![isochrone vehicle from distance](https://github.com/amauryval/osmgt/blob/dev_performance/images/isochrone_vehicle_from_distance.png)
+
 
 #### Output attributes
 
