@@ -380,9 +380,15 @@ About isochrones lines attributes:
 
 #### Analysis limits
 
-I recommend to use both outputs for interpreting the results. After a very detailed analysis, you can notice some slight "error" between roads and polygons. It's caused by the tolerance value used to build polygon isochrones: **OsmGt isochrones processing is not perfect** :).
+I recommend to use **both (roads and isochrones polygons) outputs for interpreting the results**, roads iso attributes are precise. After a very detailed analysis, you can notice some slight "error" between roads and polygons. It's caused by the tolerance value used to build polygon isochrones, so data interpretation can be difficult.
 
-![tolerance issue](https://github.com/amauryval/osmgt/blob/dev_performance/images/tolerance_issue.png)
+Some higher isochrones "eat" lower isochrone:
+![tolerance issue](https://github.com/amauryval/osmgt/blob/dev_performance/images/tolerance_issue_1.png)
+
+Some isochrones areas can be ambiguous :
+![tolerance issue](https://github.com/amauryval/osmgt/blob/dev_performance/images/tolerance_issue_2.png)
+
+**OsmGt isochrones processing does not mapping the thruth. Results can be used to have a broad view of the accessibility, so take care if you want to use them to make some spatial analysis**
 
 Also, isochrones polygons output need some improvements in order to fill some interiors polygons which are not consistent with theirs neighbors isochrones (fix is on going).
 
