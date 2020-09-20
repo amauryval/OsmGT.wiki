@@ -10,9 +10,12 @@
     + [Let's go to play](#lets-go-to-play)
   * [Network analysis tools](#network-analysis-tools)
     + [Shortest paths](#shortest-paths)
+        - [How to](#how-to)
         - [Results](#results)
         - [Output attributes](#output-attributes)
     + [Isochrones](#isochrones)
+        - [How to](#how-to)
+        - [Analysis limits](#analysis-limits)
         - [Results](#results)
         - [Output attributes](#output-attributes)
 
@@ -228,6 +231,8 @@ OsmGt have other method to help you to do some network analysis:
 
 ### Shortest paths
 
+#### How to
+
 2 methods are available:
 
 * Find some shortest paths from a location name
@@ -269,6 +274,8 @@ You can find these attributes :
 
 ### Isochrones
 
+#### How to
+
 2 methods are available:
 
 * create isochrone based on times
@@ -298,6 +305,17 @@ isochrones_polygons_gdf, isochrones_lines_gdf = isochrone_distance_from_coordina
 Each function returns 2 GeoDataframe containing: 
 1.  isochrones polygons
 2.  roads network concerned and tagged by each isochrone
+
+
+#### Analysis limits
+
+I recommend to use both outputs for interpreting the results. After a very detailed analysis, you can notice some slight "error" between roads and polygons. It's caused by the tolerance value used to build polygon isochrones.
+
+![tolerance issue](https://github.com/amauryval/osmgt/blob/dev_performance/images/tolerance_issue.png)
+
+Also, isochrones polygons output need some improvements in order to fill some interiors polygon which are not consistent with theirs neighbors isochrones (fix is on going).
+
+![polygon inconsistence](https://github.com/amauryval/osmgt/blob/dev_performance/images/polygon_inconsistence.png)
 
 
 #### Results
@@ -335,8 +353,5 @@ About isochrones lines attributes:
 * **iso_name**: the name of the isochrone based on the time (in minutes) ;
 * **iso_distance**: the distance of the isochrone (in meters).
 
-# An example of application
-
-[TODO ]
 
 
