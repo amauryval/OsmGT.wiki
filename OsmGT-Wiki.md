@@ -380,7 +380,7 @@ About isochrones lines attributes:
 
 #### Analysis limits
 
-I recommend to use both outputs for interpreting the results. After a very detailed analysis, you can notice some slight "error" between roads and polygons. It's caused by the tolerance value used to build polygon isochrones.
+I recommend to use both outputs for interpreting the results. After a very detailed analysis, you can notice some slight "error" between roads and polygons. It's caused by the tolerance value used to build polygon isochrones: **OsmGt isochrones processing is not perfect** :).
 
 ![tolerance issue](https://github.com/amauryval/osmgt/blob/dev_performance/images/tolerance_issue.png)
 
