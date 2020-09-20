@@ -345,14 +345,14 @@ Each function returns 2 GeoDataframe containing:
 
 #### Results
 
-* Isochrones based on times
+* Isochrones based on times (minutes)
 
 Mode : pedestrian :
 
 ![isochrone pedestrian from time](https://github.com/amauryval/osmgt/blob/dev_performance/images/isochrone_pedestrian_from_time.png)
 
 
-* Isochrones based on distances
+* Isochrones based on distances (meters)
 
 Mode : pedestrian :
 
