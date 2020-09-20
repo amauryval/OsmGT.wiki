@@ -10,11 +10,11 @@
     + [Let's go to play](#lets-go-to-play)
   * [Network analysis tools](#network-analysis-tools)
     + [Shortest paths](#shortest-paths)
-        - [How to](#how-to)
+        - [shortest_path functions](#shortest_path-functions)
         - [Results](#results)
         - [Output attributes](#output-attributes)
     + [Isochrones](#isochrones)
-        - [How to](#how-to)
+        - [isochrones functions](#isochrones-functions)
         - [Analysis limits](#analysis-limits)
         - [Results](#results)
         - [Output attributes](#output-attributes)
@@ -274,7 +274,7 @@ You can find these attributes :
 
 ### Isochrones
 
-#### How to
+#### isochrones functions
 
 2 methods are available:
 
