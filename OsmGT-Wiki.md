@@ -388,7 +388,7 @@ Some higher isochrones "eat" lower isochrone:
 Some isochrones areas can be ambiguous :
 ![tolerance issue](https://github.com/amauryval/osmgt/blob/dev_performance/images/tolerance_issue_2.png)
 
-**OsmGt isochrones processing does not mapping the thruth. Results can be used to have a broad view of the accessibility, so take care if you want to use them to make some spatial analysis**
+**OsmGt isochrones results can be used to have a broad view of the accessibility, so take care if you want to use them to make some spatial analysis**
 
 Also, isochrones polygons output need some improvements in order to fill some interiors polygons which are not consistent with theirs neighbors isochrones (fix is on going).
 
