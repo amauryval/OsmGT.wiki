@@ -239,7 +239,7 @@ roads_graph = roads_osmgt_initialized.get_graph()
 Be careful: if you apply some geometry changes on the output roads Geodataframe, the roads graph generated won't match anymore, because the link between them is based on **the node wkt geometry value** :
 * graph is build with the start and end geom wkt nodes of each road lines
 * graph edge are based on the "topo_uuid" linestring value
-* graph edge wiegth based on the line length
+* graph edge weigth based on the line length
 
 That's why the graph-tool graph have some specified methods to link the roads GeoDataframe: 
 ```python
