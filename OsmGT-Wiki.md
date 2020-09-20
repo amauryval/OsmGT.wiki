@@ -10,8 +10,10 @@
     + [Let's go to play](#lets-go-to-play)
   * [Network analysis tools](#network-analysis-tools)
     + [Shortest paths](#shortest-paths)
+        - [Results](#results)
         - [Output attributes](#output-attributes)
     + [Isochrones](#isochrones)
+        - [Results](#results)
         - [Output attributes](#output-attributes)
 
 - [An example of application](#an-example-of-application)
@@ -252,6 +254,11 @@ shortest_paths_gdf = OsmGt.shortest_path_from_bbox(
 
 Each function returns 1 GeoDataframe containing all the shortest paths computed 
 
+
+#### Results
+
+![Shortest path](https://github.com/amauryval/osmgt/blob/dev_performance/images/shortest_path.png)
+
 #### Output attributes
 
 You can find these attributes : 
@@ -276,8 +283,6 @@ isochrones_polygons_gdf, isochrones_lines_gdf = OsmGt.isochrone_from_coordinates
 )
 ```
 
-
-
 * create isochrone based on distances
 ```python
 from osmgt import OsmGt
@@ -295,7 +300,7 @@ Each function returns 2 GeoDataframe containing:
 2.  roads network concerned and tagged by each isochrone
 
 
-#### Results:
+#### Results
 
 * Isochrones based on times
 
