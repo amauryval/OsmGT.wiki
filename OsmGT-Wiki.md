@@ -6,7 +6,10 @@
         - [Attributes added](#attributes-added)
     + [Point of interests](#point-of-interests)
         - [Attributes added](#attributes-added)
+    + [Results](#results)
     + [Bonus](#bonus)
+        - [Data area](#data-area)
+        - [Topology checker](#topology-checker)
     + [Let's go to play](#lets-go-to-play)
   * [Network analysis tools](#network-analysis-tools)
     + [Shortest paths](#shortest-paths)
@@ -164,7 +167,14 @@ POIs Geodataframe returns all the existing OSM attributes. Also OsmGt creates so
 * **topo_uuid**: unique id created during the topology fixing ;
 * **osm_url**: OSM url to the original object (based on the OSM id: 'id' column).
 
+### Results
+
+![osmgt output](https://github.com/amauryval/osmgt/blob/dev_performance/images/osmgt_output_data.png)
+
+
 ### Bonus
+
+#### Data area
 
 For roads and POIs, you can get the shapely geometry study area (Polygon) of your loaded data:
 ```python
@@ -173,6 +183,18 @@ roads_study_area_geom = roads_osmgt_initialized.study_area
 
 pois_study_area_geom = pois_initialized.study_area
 ```
+
+#### Topology checker
+
+You can analyse the topology of the output data
+
+```python
+
+roads_topology_gdfs = roads_osmgt_initialized.topology_checker()
+```
+
+![osmgt topology](https://github.com/amauryval/osmgt/blob/dev_performance/images/osmgt_output_topology.png)
+
 
 ## Let's go to play
 
