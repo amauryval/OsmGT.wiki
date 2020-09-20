@@ -15,9 +15,10 @@
         - [Output attributes](#output-attributes)
     + [Isochrones](#isochrones)
         - [isochrones functions](#isochrones-functions)
-        - [Analysis limits](#analysis-limits)
         - [Results](#results)
         - [Output attributes](#output-attributes)
+        - [Analysis limits](#analysis-limits)
+
 
 - [An example of application](#an-example-of-application)
  
@@ -307,17 +308,6 @@ Each function returns 2 GeoDataframe containing:
 2.  roads network concerned and tagged by each isochrone
 
 
-#### Analysis limits
-
-I recommend to use both outputs for interpreting the results. After a very detailed analysis, you can notice some slight "error" between roads and polygons. It's caused by the tolerance value used to build polygon isochrones.
-
-![tolerance issue](https://github.com/amauryval/osmgt/blob/dev_performance/images/tolerance_issue.png)
-
-Also, isochrones polygons output need some improvements in order to fill some interiors polygon which are not consistent with theirs neighbors isochrones (fix is on going).
-
-![polygon inconsistence](https://github.com/amauryval/osmgt/blob/dev_performance/images/polygon_inconsistence.png)
-
-
 #### Results
 
 * Isochrones based on times
@@ -353,5 +343,13 @@ About isochrones lines attributes:
 * **iso_name**: the name of the isochrone based on the time (in minutes) ;
 * **iso_distance**: the distance of the isochrone (in meters).
 
+#### Analysis limits
 
+I recommend to use both outputs for interpreting the results. After a very detailed analysis, you can notice some slight "error" between roads and polygons. It's caused by the tolerance value used to build polygon isochrones.
+
+![tolerance issue](https://github.com/amauryval/osmgt/blob/dev_performance/images/tolerance_issue.png)
+
+Also, isochrones polygons output need some improvements in order to fill some interiors polygons which are not consistent with theirs neighbors isochrones (fix is on going).
+
+![polygon inconsistence](https://github.com/amauryval/osmgt/blob/dev_performance/images/polygon_inconsistence.png)
 
