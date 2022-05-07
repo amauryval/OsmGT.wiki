@@ -168,7 +168,7 @@ POIs Geodataframe returns all the existing OSM attributes. Also OsmGt creates so
 
 ### Results
 
-![osmgt output](https://github.com/amauryval/osmgt/blob/dev_performance/images/osmgt_output_data.png)
+![osmgt output](https://github.com/amauryval/osmgt/blob/master/images/osmgt_output_data.png)
 
 
 ### Bonus
@@ -192,7 +192,7 @@ You can analyse the topology of the output data
 roads_topology_gdfs = roads_osmgt_initialized.topology_checker()
 ```
 
-![osmgt topology](https://github.com/amauryval/osmgt/blob/dev_performance/images/osmgt_output_topology.png)
+![osmgt topology](https://github.com/amauryval/osmgt/blob/master/images/osmgt_output_topology.png)
 
 
 #### Graph visualization
@@ -205,7 +205,7 @@ roads_graph = roads_osmgt_initialized.get_graph()
 roads_graph.plot()
 ```
 
-![osmgt graphe](https://github.com/amauryval/osmgt/blob/dev_performance/images/osmgt_output_graph.png)
+![osmgt graphe](https://github.com/amauryval/osmgt/blob/master/images/osmgt_output_graph.png)
 
 ## Let's go to play
 
@@ -296,7 +296,7 @@ Each function returns 1 GeoDataframe containing all the shortest paths computed
 
 #### Results
 
-![Shortest path](https://github.com/amauryval/osmgt/blob/dev_performance/images/shortest_path.png)
+![Shortest path](https://github.com/amauryval/osmgt/blob/master/images/shortest_path.png)
 
 #### Output attributes
 
@@ -347,19 +347,19 @@ Each function returns 2 GeoDataframe containing:
 
 Mode : pedestrian :
 
-![isochrone pedestrian from time](https://github.com/amauryval/osmgt/blob/dev_performance/images/isochrone_pedestrian_from_time.png)
+![isochrone pedestrian from time](https://github.com/amauryval/osmgt/blob/master/images/isochrone_pedestrian_from_time.png)
 
 
 * Isochrones based on distances (meters)
 
 Mode : pedestrian :
 
-![isochrone pedestrian from distance](https://github.com/amauryval/osmgt/blob/dev_performance/images/isochrone_pedestrian_from_distance.png)
+![isochrone pedestrian from distance](https://github.com/amauryval/osmgt/blob/master/images/isochrone_pedestrian_from_distance.png)
 
 
 And if you want to use an other mode (here vehicle) :
 
-![isochrone vehicle from distance](https://github.com/amauryval/osmgt/blob/dev_performance/images/isochrone_vehicle_from_distance.png)
+![isochrone vehicle from distance](https://github.com/amauryval/osmgt/blob/master/images/isochrone_vehicle_from_distance.png)
 
 
 #### Output attributes
@@ -381,14 +381,14 @@ About isochrones lines attributes:
 I recommend to use **both (roads and isochrones polygons) outputs for interpreting the results**, roads iso attributes are precise. After a very detailed analysis, you can notice some slight "error" between roads and polygons. It's caused by the tolerance value used to build polygon isochrones, so data interpretation can be difficult.
 
 Some higher isochrones "eat" lower isochrone:
-![tolerance issue](https://github.com/amauryval/osmgt/blob/dev_performance/images/tolerance_issue_1.png)
+![tolerance issue](https://github.com/amauryval/osmgt/blob/master/images/tolerance_issue_1.png)
 
 Some isochrones areas can be ambiguous :
-![tolerance issue](https://github.com/amauryval/osmgt/blob/dev_performance/images/tolerance_issue_2.png)
+![tolerance issue](https://github.com/amauryval/osmgt/blob/master/images/tolerance_issue_2.png)
 
 **OsmGt isochrones results can be used to have a broad view of the accessibility, so take care if you want to use them to make some spatial analysis**
 
 Also, isochrones polygons output need some improvements in order to fill some interiors polygons which are not consistent with theirs neighbors isochrones (fix is on going).
 
-![polygon inconsistence](https://github.com/amauryval/osmgt/blob/dev_performance/images/polygon_inconsistence.png)
+![polygon inconsistence](https://github.com/amauryval/osmgt/blob/master/images/polygon_inconsistence.png)
 
